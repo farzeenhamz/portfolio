@@ -1,0 +1,6 @@
+# Tells GitHub Pages to publish the site folders whose names start with "_" (they hold the styles and animations).
+include:
+  - _next
+  - _not-found
+  - __next.__PAGE__.txt
+  - __next._tree.txt

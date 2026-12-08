@@ -1,0 +1,57 @@
+1:"$Sreact.fragment"
+2:"/portfolio/_next/static/chunks/1y6i5obiz06b7.js"
+3:"/portfolio/_next/static/chunks/0vs1-eudl0lod.js"
+4:"/portfolio/_next/static/chunks/0es-mf3-eufmy.js"
+5:"/portfolio/_next/static/chunks/1_-01rgm7h9ih.js"
+6:I[1661,["$2","$3","$4","$5"],"Providers"]
+7:I[39756,["$2","$3","$4","$5"],"default"]
+8:"/portfolio/_next/static/chunks/1r1mzfcg8hmi9.js"
+9:I[16868,["$2","$3","$4","$5","$8"],"default"]
+a:I[37457,["$2","$3","$4","$5"],"default"]
+b:I[78755,["$2","$3","$4","$5"],"Cursor"]
+f:"/portfolio/_next/static/chunks/2vstwm14pp50z.js"
+10:"/portfolio/_next/static/chunks/0uq-tn1sn8de1.js"
+11:I[4081,["$2","$3","$4","$5","$f","$10"],"Intro"]
+12:I[56850,["$2","$3","$4","$5","$f","$10"],"Nav"]
+13:I[63438,["$2","$3","$4","$5","$f","$10"],"Hero"]
+27:"ViewportBoundary"
+28:I[97367,["$2","$3","$4","$5"],"$27"]
+29:"MetadataBoundary"
+2a:I[97367,["$2","$3","$4","$5"],"$29"]
+2b:"$Sreact.suspense"
+2c:I[27201,["$2","$3","$4","$5"],"IconMark"]
+:HL["/portfolio/_next/static/chunks/0mykrfh7--6uc.css","style"]
+d:X
+e:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[[["$","$L11",null,{}],["$","$L12",null,{}],["$","main",null,{"id":"main","children":[["$","$L13",null,{}],["$","div",null,{"className":"relative overflow-hidden border-y border-line py-6","aria-label":"Capabilities","children":["$","div",null,{"className":"animate-marquee flex w-max gap-12 whitespace-nowrap hover:[animation-play-state:paused]","children":[["$","span","0",{"aria-hidden":false,"className":"flex items-center gap-12 text-2xl font-medium tracking-tight md:text-4xl","children":["Product Analysis",["$","span",null,{"className":"font-serif text-accent italic","children":"✳"}]]}],["$","span","1",{"aria-hidden":false,"className":"flex items-center gap-12 text-2xl font-medium tracking-tight md:text-4xl","children":["Requirements & PRDs",["$","span",null,{"className":"font-serif text-accent italic","children":"✳"}]]}],["$","span","2",{"aria-hidden":false,"className":"flex items-center gap-12 text-2xl font-medium tracking-tight md:text-4xl","children":["Stakeholder Coordination",["$","span",null,{"className":"font-serif text-accent italic","children":"✳"}]]}],["$","span","3",{"aria-hidden":false,"className":"flex items-center gap-12 text-2xl font-medium tracking-tight md:text-4xl","children":["Privacy by Design",["$","span",null,{"className":"font-serif text-accent italic","children":"✳"}]]}],["$","span","4",{"aria-hidden":false,"className":"flex items-center gap-12 text-2xl font-medium tracking-tight md:text-4xl","children":["Structured Interviews",["$","span",null,{"className":"font-serif text-accent italic","children":"✳"}]]}],["$","span","5",{"aria-hidden":false,"className":"flex items-center gap-12 text-2xl font-medium tracking-tight md:text-4xl","children":["Systems Thinking",["$","span",null,{"className":"font-serif text-accent italic","children":"✳"}]]}],["$","span","6",{"aria-hidden":false,"className":"flex items-center gap-12 text-2xl font-medium tracking-tight md:text-4xl","children":["SAP & ServiceNow","$L14"]}],"$L15","$L16","$L17","$L18","$L19","$L1a","$L1b","$L1c","$L1d"]}]}],"$L1e","$L1f","$L20","$L21","$L22"]}]],["$L23","$L24"],"$L25"]}],"p":"$@26","v":null,"s":"$d"}}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/portfolio/_next/static/chunks/0mykrfh7--6uc.css","precedence":"next"}],["$","script","script-0",{"src":"/portfolio/_next/static/chunks/1y6i5obiz06b7.js","async":true}],["$","script","script-1",{"src":"/portfolio/_next/static/chunks/0vs1-eudl0lod.js","async":true}],["$","script","script-2",{"src":"/portfolio/_next/static/chunks/0es-mf3-eufmy.js","async":true}],["$","script","script-3",{"src":"/portfolio/_next/static/chunks/1_-01rgm7h9ih.js","async":true}]],["$","html",null,{"lang":"en","suppressHydrationWarning":true,"className":"T19VSG_variable _8Li5zG_variable swPsvG_variable","children":["$","body",null,{"className":"bg-bg text-fg","children":[["$","a",null,{"href":"#main","className":"sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-fg focus:px-4 focus:py-2 focus:text-bg","children":"Skip to content"}],["$","$L6",null,{"children":[["$","$L7",null,{"parallelRouterKey":"children","template":["$","$L9",null,{"children":["$","$La",null,{}]}],"templateStyles":[],"templateScripts":[["$","script","script-0",{"src":"/portfolio/_next/static/chunks/1r1mzfcg8hmi9.js","async":true}]],"notFound":[[["$","title",null,{"children":"404: This page could not be found."}],["$","div",null,{"style":{"fontFamily":"system-ui,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif,\"Apple Color Emoji\",\"Segoe UI Emoji\"","height":"100vh","textAlign":"center","display":"flex","flexDirection":"column","alignItems":"center","justifyContent":"center"},"children":["$","div",null,{"children":[["$","style",null,{"dangerouslySetInnerHTML":{"__html":"body{color:#000;background:#fff;margin:0}.next-error-h1{border-right:1px solid rgba(0,0,0,.3)}@media (prefers-color-scheme:dark){body{color:#fff;background:#000}.next-error-h1{border-right:1px solid rgba(255,255,255,.3)}}"}}],["$","h1",null,{"className":"next-error-h1","style":{"display":"inline-block","margin":"0 20px 0 0","padding":"0 23px 0 0","fontSize":24,"fontWeight":500,"verticalAlign":"top","lineHeight":"49px"},"children":404}],["$","div",null,{"style":{"display":"inline-block"},"children":["$","h2",null,{"style":{"fontSize":14,"fontWeight":400,"lineHeight":"49px","margin":0},"children":"This page could not be found."}]}]]}]}]],[]]}],["$","$Lb",null,{}]]}],["$","div",null,{"className":"grain","aria-hidden":true}]]}]}]]}],"p":"$@c","v":null,"s":"$d"},"c":"$Qe"},"h":{"r":["$","$1","h",{"children":[null,["$","$L28",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#0b0b0c","media":"(prefers-color-scheme: dark)"}],["$","meta","3",{"name":"theme-color","content":"#f2f0eb","media":"(prefers-color-scheme: light)"}]]}],["$","$L2a",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$2b",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Farzeen Hamza — Product Analyst"}],["$","meta","1",{"name":"description","content":"Electrical engineer turned MBA. Project and operations support at Deloitte USI. CIPP/E certified. Now moving into product analysis and product ownership."}],["$","meta","2",{"property":"og:title","content":"Farzeen Hamza — Product Analyst"}],["$","meta","3",{"property":"og:description","content":"Electrical engineer turned MBA. Project and operations support at Deloitte USI. CIPP/E certified. Now moving into product analysis and product ownership."}],["$","meta","4",{"property":"og:type","content":"website"}],["$","meta","5",{"name":"twitter:card","content":"summary"}],["$","meta","6",{"name":"twitter:title","content":"Farzeen Hamza — Product Analyst"}],["$","meta","7",{"name":"twitter:description","content":"Electrical engineer turned MBA. Project and operations support at Deloitte USI. CIPP/E certified. Now moving into product analysis and product ownership."}],["$","link","8",{"rel":"icon","href":"/portfolio/favicon.ico?favicon.117ezoe8m31dk.ico","sizes":"48x48","type":"image/x-icon"}],["$","$L2c","9",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@2d","v":null,"s":"$d"}},"u":"$@2e","b":"CxVeVRDRnzngnLRqNVcES"}
+2f:I[98621,["$2","$3","$4","$5","$f","$10"],"About"]
+30:I[92099,["$2","$3","$4","$5","$f","$10"],"Work"]
+31:I[4272,["$2","$3","$4","$5","$f","$10"],"Experience"]
+32:I[10870,["$2","$3","$4","$5","$f","$10"],"Skills"]
+33:I[57286,["$2","$3","$4","$5","$f","$10"],"Contact"]
+34:I[97367,["$2","$3","$4","$5"],"OutletBoundary"]
+14:["$","span",null,{"className":"font-serif text-accent italic","children":"✳"}]
+15:["$","span","7",{"aria-hidden":false,"className":"flex items-center gap-12 text-2xl font-medium tracking-tight md:text-4xl","children":["Excel & SharePoint",["$","span",null,{"className":"font-serif text-accent italic","children":"✳"}]]}]
+16:["$","span","8",{"aria-hidden":true,"className":"flex items-center gap-12 text-2xl font-medium tracking-tight md:text-4xl","children":["Product Analysis",["$","span",null,{"className":"font-serif text-accent italic","children":"✳"}]]}]
+17:["$","span","9",{"aria-hidden":true,"className":"flex items-center gap-12 text-2xl font-medium tracking-tight md:text-4xl","children":["Requirements & PRDs",["$","span",null,{"className":"font-serif text-accent italic","children":"✳"}]]}]
+18:["$","span","10",{"aria-hidden":true,"className":"flex items-center gap-12 text-2xl font-medium tracking-tight md:text-4xl","children":["Stakeholder Coordination",["$","span",null,{"className":"font-serif text-accent italic","children":"✳"}]]}]
+19:["$","span","11",{"aria-hidden":true,"className":"flex items-center gap-12 text-2xl font-medium tracking-tight md:text-4xl","children":["Privacy by Design",["$","span",null,{"className":"font-serif text-accent italic","children":"✳"}]]}]
+1a:["$","span","12",{"aria-hidden":true,"className":"flex items-center gap-12 text-2xl font-medium tracking-tight md:text-4xl","children":["Structured Interviews",["$","span",null,{"className":"font-serif text-accent italic","children":"✳"}]]}]
+1b:["$","span","13",{"aria-hidden":true,"className":"flex items-center gap-12 text-2xl font-medium tracking-tight md:text-4xl","children":["Systems Thinking",["$","span",null,{"className":"font-serif text-accent italic","children":"✳"}]]}]
+1c:["$","span","14",{"aria-hidden":true,"className":"flex items-center gap-12 text-2xl font-medium tracking-tight md:text-4xl","children":["SAP & ServiceNow",["$","span",null,{"className":"font-serif text-accent italic","children":"✳"}]]}]
+1d:["$","span","15",{"aria-hidden":true,"className":"flex items-center gap-12 text-2xl font-medium tracking-tight md:text-4xl","children":["Excel & SharePoint",["$","span",null,{"className":"font-serif text-accent italic","children":"✳"}]]}]
+1e:["$","$L2f",null,{}]
+1f:["$","$L30",null,{}]
+20:["$","$L31",null,{}]
+21:["$","$L32",null,{}]
+22:["$","$L33",null,{}]
+23:["$","script","script-0",{"src":"/portfolio/_next/static/chunks/2vstwm14pp50z.js","async":true}]
+24:["$","script","script-1",{"src":"/portfolio/_next/static/chunks/0uq-tn1sn8de1.js","async":true}]
+25:["$","$L34",null,{"children":["$","$2b",null,{"name":"Next.MetadataOutlet","children":"$@35"}]}]
+d:300
+35:null
+2e:true
+d:C
+c:"$undefined"
+2d:"$undefined"
+26:"$undefined"
