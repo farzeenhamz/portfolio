@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Never miss a trade report | Product Owner case study by Farzeen Hamza</title>
+<meta name="description" content="A visual Product Owner case study: a safety net of three gates that helps a bank report every derivative trade on time. Concept with fictional data. By Farzeen Hamza.">
+<style>
+:root{
+  --bg:#fbf8f3;--ink:#1d1b2e;--ink2:#5b5870;--card:#ffffff;--line:#e7e1d7;
+  --g0:#0fa58a;--g0s:#d9f4ee;--g1:#3b6cf6;--g1s:#e1e9ff;--g2:#8b5cf6;--g2s:#ece4ff;
+  --ok:#1fb865;--oks:#dcf6e8;--bad:#ef4444;--bads:#fde3e3;--warn:#f5a524;--warns:#fdf0d5;
+  --r:20px;--sh:0 10px 30px rgba(40,30,80,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+a{color:var(--g1)}
+h1,h2,h3{line-height:1.15;margin:0}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--g1);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+section.lv{padding:72px 0 24px;scroll-margin-top:60px}
+.kick{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.kick b{background:var(--ink);color:#fff;border-radius:99px;padding:3px 11px;letter-spacing:.04em}
+h2{font-size:clamp(28px,4.4vw,42px);margin:12px 0 10px;letter-spacing:-.02em}
+.sub{font-size:19px;color:var(--ink2);max-width:680px;margin:0 0 28px}
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.js .rv.in{opacity:1;transform:none}
+
+/* top journey bar */
+.bar{position:sticky;top:0;z-index:50;background:rgba(251,248,243,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:14px;height:52px}
+.bar a.back{font-size:14px;text-decoration:none;color:var(--ink2);white-space:nowrap}
+.steps{display:flex;gap:6px;flex:1;overflow-x:auto;scrollbar-width:none}
+.steps::-webkit-scrollbar{display:none}
+.steps a{display:flex;align-items:center;gap:7px;padding:6px 12px;border-radius:99px;font-size:14px;font-weight:600;text-decoration:none;color:var(--ink2);white-space:nowrap;border:1px solid transparent}
+.steps a i{font-style:normal;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--line);font-size:12px;color:var(--ink)}
+.steps a.on{background:#fff;border-color:var(--line);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.steps a.on i{background:var(--g1);color:#fff}
+.steps a.done i{background:var(--ok);color:#fff}
+.prog{position:absolute;left:0;bottom:-1px;height:3px;background:linear-gradient(90deg,var(--g0),var(--g1),var(--g2));width:0}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding:56px 0 30px}
+.blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.45;z-index:0;animation:fl 14s ease-in-out infinite alternate}
+.b1{width:340px;height:340px;background:var(--g0s);top:-80px;left:-80px}
+.b2{width:380px;height:380px;background:var(--g1s);top:20px;right:-120px;animation-delay:-5s}
+.b3{width:300px;height:300px;background:var(--g2s);bottom:-120px;left:35%;animation-delay:-9s}
+@keyframes fl{to{transform:translate(30px,24px) scale(1.1)}}
+.hero .wrap{position:relative;z-index:1}
+.hero h1{font-size:clamp(38px,7vw,70px);letter-spacing:-.03em;max-width:860px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--g0),var(--g1),var(--g2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:clamp(18px,2.3vw,22px);color:var(--ink2);max-width:700px;margin:18px 0 22px}
+.who{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:26px}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:6px 14px;font-size:14px;font-weight:600;background:#fff;border:1px solid var(--line)}
+.cta{display:inline-flex;gap:8px;align-items:center;background:var(--ink);color:#fff;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:99px;box-shadow:var(--sh)}
+.cta:hover{transform:translateY(-2px)}
+.hs{margin-top:30px;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:14px}
+.hs svg{width:100%;height:auto;display:block}
+.pk{animation-timing-function:linear;animation-iteration-count:infinite}
+@keyframes run1{0%{transform:translateX(0);opacity:0}6%{opacity:1}88%{transform:translateX(640px);opacity:1}94%,100%{transform:translateX(640px);opacity:0}}
+@keyframes run2{0%{transform:translateX(0);opacity:0}6%{opacity:1}40%,100%{transform:translateX(330px);opacity:1}}
+@keyframes bl{0%,49%{opacity:1}50%,100%{opacity:.15}}
+.pg{animation:run1 9s linear infinite}
+.pr{animation:run2 9s linear infinite}
+.bell{animation:bl .9s steps(1) infinite}
+
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:820px){.grid3{grid-template-columns:1fr}}
+
+/* problem */
+.clock{display:grid;grid-template-columns:230px 1fr;gap:24px;align-items:center;padding:24px;margin-bottom:18px}
+@media(max-width:640px){.clock{grid-template-columns:1fr;justify-items:center;text-align:center}}
+.ring{width:200px;height:200px}
+.ring circle.t{fill:none;stroke:var(--line);stroke-width:14}
+.ring circle.p{fill:none;stroke:url(#rg);stroke-width:14;stroke-linecap:round;stroke-dasharray:502;stroke-dashoffset:502;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset 2.4s ease}
+.rv.in .ring circle.p,.in .ring circle.p{stroke-dashoffset:0}
+.clock h3{font-size:26px;margin-bottom:6px}
+.fail{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.fc{display:block;flex:1 1 240px;text-align:left;padding:18px;border:2px solid var(--line);background:#fff;border-radius:var(--r);box-shadow:var(--sh);transition:.25s;position:relative}
+.fc:hover{transform:translateY(-4px)}
+.fc .ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;margin-bottom:10px}
+.fc h3{font-size:20px;margin-bottom:4px}
+.fc p{margin:0;color:var(--ink2);font-size:15.5px}
+.fc .more{display:none;margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);font-size:15px}
+.fc[aria-expanded=true]{border-color:var(--bad);background:#fffafa}
+.fc[aria-expanded=true] .more{display:block}
+.fc .tap{position:absolute;right:14px;top:14px;font-size:12px;font-weight:700;color:var(--ink2);background:var(--bg);border-radius:99px;padding:2px 9px}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+@media(max-width:720px){.nums{grid-template-columns:1fr}}
+.num{padding:22px;text-align:center}
+.num strong{display:block;font-size:clamp(34px,5vw,50px);letter-spacing:-.03em;background:linear-gradient(90deg,var(--bad),var(--warn));-webkit-background-clip:text;background-clip:text;color:transparent}
+.num span{color:var(--ink2);font-size:15px}
+.num a{font-size:13px;display:block;margin-top:6px}
+.gloss{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.gl{border:2px dashed #cfc8ba;background:#fff;border-radius:14px;padding:9px 14px;font-weight:700;font-size:15px;color:var(--ink);text-align:left;max-width:330px}
+.gl small{display:none;font-weight:500;color:var(--ink2);font-size:14px;margin-top:2px}
+.gl[aria-pressed=true]{border-style:solid;border-color:var(--g1);background:var(--g1s)}
+.gl[aria-pressed=true] small{display:block}
+.hint{font-size:14px;color:var(--ink2);margin:6px 0 10px}
+
+/* idea: gates track */
+.track{padding:26px 18px;overflow-x:auto}
+.tr{display:flex;align-items:center;gap:0;min-width:760px}
+.tn{flex:0 0 auto;text-align:center;width:112px}
+.tn .bub{width:70px;height:70px;border-radius:22px;margin:0 auto 6px;display:grid;place-items:center;font-weight:800;color:#fff;font-size:22px;box-shadow:var(--sh)}
+.tn b{display:block;font-size:14px}
+.tn span{font-size:12.5px;color:var(--ink2);display:block;line-height:1.3}
+.ln{flex:1;height:6px;background:repeating-linear-gradient(90deg,#d8d1c3 0 10px,transparent 10px 18px);border-radius:3px;position:relative;margin-bottom:46px;min-width:20px}
+.ln::after{content:"";position:absolute;top:-4px;width:14px;height:14px;border-radius:4px;background:var(--ok);left:0;animation:mv 3.2s linear infinite}
+.ln:nth-of-type(4)::after{animation-delay:.6s}.ln:nth-of-type(6)::after{animation-delay:1.2s}.ln:nth-of-type(8)::after{animation-delay:1.8s}
+@keyframes mv{0%{left:0;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:calc(100% - 14px);opacity:0}}
+.gates{display:grid;gap:14px;margin-top:22px}
+.gate{border:2px solid var(--line);border-radius:var(--r);background:#fff;box-shadow:var(--sh);overflow:hidden}
+.gate>button{all:unset;box-sizing:border-box;width:100%;display:flex;gap:16px;align-items:center;padding:18px 20px;cursor:pointer}
+.gate>button:focus-visible{outline:3px solid var(--g1);outline-offset:-3px}
+.gate .gi{flex:0 0 58px;height:58px;border-radius:18px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:24px}
+.gate h3{font-size:21px}
+.gate .pr2{color:var(--ink2);font-size:16px}
+.gate .chev{margin-left:auto;font-size:22px;transition:transform .25s;color:var(--ink2)}
+.gate.open .chev{transform:rotate(180deg)}
+.gate .body{display:none;padding:2px 20px 22px}
+.gate.open .body{display:block}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:820px){.cols{grid-template-columns:1fr}}
+.col{border-radius:16px;padding:14px 16px;font-size:15.5px}
+.col h4{margin:0 0 8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.col ol,.col ul{margin:0;padding-left:20px}
+.col li{margin:5px 0}
+.c-how{background:var(--bg)}.c-src{background:var(--g1s)}.c-lim{background:var(--warns)}
+.src a{font-size:14.5px}
+.rule{margin-top:18px;display:flex;gap:14px;flex-wrap:wrap}
+.rule div{flex:1 1 280px;padding:16px 18px;border-radius:var(--r);background:#fff;border:1px dashed #cfc8ba}
+.rule b{display:block;margin-bottom:2px}
+
+/* simulation */
+.sim{padding:16px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.tb{display:flex;align-items:center;gap:8px;border:2px solid var(--line);background:#fff;border-radius:14px;padding:8px 13px;font-weight:700;font-size:14.5px}
+.tb:hover{border-color:var(--g1)}
+.tb .d{width:12px;height:12px;border-radius:4px}
+.tb.sm{padding:6px 11px;font-weight:600;color:var(--ink2)}
+.sp{margin-left:auto;display:flex;gap:10px;align-items:center;font-size:14px;color:var(--ink2)}
+.cnt{display:flex;gap:8px}
+.cnt span{border-radius:99px;padding:4px 12px;font-weight:700;font-size:14px}
+.stage{overflow-x:auto;border-radius:16px;background:linear-gradient(180deg,#fff,#f7f3ec);border:1px solid var(--line)}
+.stage svg{display:block;min-width:780px;width:100%;height:auto}
+.nd rect.b{fill:#fff;stroke:#d9d2c4;stroke-width:2}
+.nd text.t{font-size:15px;font-weight:800;fill:#1d1b2e;text-anchor:middle}
+.nd text.s{font-size:12px;fill:#5b5870;text-anchor:middle}
+.nd.g rect.b{stroke-width:3}
+.nd.hot rect.b{filter:drop-shadow(0 0 10px rgba(59,108,246,.55))}
+.nd.hot.bad rect.b{filter:drop-shadow(0 0 12px rgba(239,68,68,.7))}
+.nd.hot.ok rect.b{filter:drop-shadow(0 0 12px rgba(31,184,101,.7))}
+.nd{cursor:pointer}
+path.e{fill:none;stroke:#d5cdbd;stroke-width:3;stroke-dasharray:6 7}
+.pkg{cursor:pointer;transition:transform var(--mv,.9s) cubic-bezier(.45,.05,.2,1)}
+.pkg rect{transition:fill .3s}
+.pkg text{font-size:11.5px;font-weight:800;fill:#fff;text-anchor:middle;pointer-events:none}
+.pkg.sel rect{stroke:#1d1b2e;stroke-width:3}
+.pkg.shake{animation:shake .5s}
+@keyframes shake{0%,100%{translate:0}25%{translate:-5px}75%{translate:5px}}
+.alertb{animation:bl .8s steps(1) infinite;cursor:pointer}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin:10px 4px 0;font-size:14px;color:var(--ink2)}
+.legend i{display:inline-block;width:13px;height:13px;border-radius:4px;vertical-align:-2px;margin-right:5px}
+.panel{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;margin-top:16px}
+@media(max-width:820px){.panel{grid-template-columns:1fr}}
+.pp{padding:20px;border-radius:var(--r);background:#fff;border:1px solid var(--line);min-height:250px}
+.pp h3{font-size:20px;margin-bottom:2px}
+.pp .meta{color:var(--ink2);font-size:14.5px;margin-bottom:12px}
+.pp dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 12px;font-size:15px}
+.pp dt{color:var(--ink2)}.pp dd{margin:0;font-weight:600}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:flex;gap:10px;padding:6px 0;font-size:15px;position:relative}
+.tl li i{flex:0 0 12px;height:12px;border-radius:50%;margin-top:6px}
+.tl li time{flex:0 0 52px;color:var(--ink2);font-size:13px;margin-top:2px}
+.say{border-radius:14px;padding:13px 15px;margin-bottom:12px;font-size:15.5px}
+.say b{display:block;font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;margin-bottom:3px}
+.act{display:inline-flex;gap:8px;border:0;background:var(--warn);color:#2b1c00;font-weight:800;padding:12px 20px;border-radius:99px;box-shadow:var(--sh);animation:pulse 1.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(245,165,36,.6)}100%{box-shadow:0 0 0 16px rgba(245,165,36,0)}}
+.empty{color:var(--ink2);text-align:center;padding:30px 10px}
+.empty big{display:block;font-size:34px}
+
+/* plan */
+.sprint{display:flex;gap:14px;align-items:center;margin:12px 0}
+.sprint>b{flex:0 0 86px;font-size:14px;color:var(--ink2)}
+.stones{display:flex;gap:10px;flex-wrap:wrap}
+.stone{display:flex;align-items:center;gap:10px;border:2px solid var(--line);background:#fff;border-radius:99px;padding:6px 16px 6px 6px;font-weight:700;font-size:15px;text-align:left;box-shadow:var(--sh);transition:.2s}
+.stone:hover{transform:translateY(-3px)}
+.stone i{font-style:normal;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--g1);color:#fff;font-weight:800}
+.stone[aria-pressed=true]{border-color:var(--g1);background:var(--g1s)}
+@media(max-width:640px){.sprint{flex-direction:column;align-items:flex-start;gap:6px}}
+.story{margin-top:14px;padding:22px;border-radius:var(--r);background:#fff;border:2px solid var(--g1)}
+.story h3{font-size:22px;margin-bottom:8px}
+.story .as{font-size:18px;margin:0 0 14px}
+.story .as b{color:var(--g1)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{border-radius:99px;padding:3px 12px;font-size:13.5px;font-weight:700;background:var(--bg);border:1px solid var(--line)}
+.story ul{margin:6px 0 0;padding:0;list-style:none}
+.story li{padding-left:30px;position:relative;margin:7px 0}
+.story li::before{content:"✓";position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;background:var(--oks);color:var(--ok);font-weight:800;display:grid;place-items:center;font-size:13px}
+.note{font-size:14.5px;color:var(--ink2);margin-top:10px}
+.dec{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+@media(max-width:720px){.dec{grid-template-columns:1fr}}
+.opt{padding:22px;border-radius:var(--r);background:#fff;border:2px solid var(--line);position:relative}
+.opt.pick{border-color:var(--ok);background:#f6fdf9}
+.opt .rb{position:absolute;top:-12px;right:18px;background:var(--ok);color:#fff;font-weight:800;font-size:12.5px;padding:3px 12px;border-radius:99px;letter-spacing:.05em}
+.opt h3{font-size:22px;margin-bottom:6px}
+.opt ul{margin:8px 0 0;padding-left:20px;color:var(--ink2);font-size:15.5px}
+.ask{margin-top:16px;padding:18px 22px;border-radius:var(--r);background:var(--g2s)}
+.ask ul{margin:6px 0 0;padding-left:20px}
+
+/* proof */
+.made{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:720px){.made{grid-template-columns:1fr}}
+.made>div{padding:22px;border-radius:var(--r)}
+.made h3{font-size:20px;margin-bottom:8px}
+.made ul{margin:0;padding-left:20px}
+.made li{margin:6px 0}
+.honest{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.honest li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:9px 14px;font-size:15px;max-width:460px}
+details.srcs{margin-top:20px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:6px 20px}
+details.srcs summary{cursor:pointer;font-weight:800;padding:14px 0;font-size:18px}
+details.srcs ul{padding-left:20px;margin:0 0 14px;columns:2;column-gap:30px}
+@media(max-width:720px){details.srcs ul{columns:1}}
+details.srcs li{margin:6px 0;break-inside:avoid;font-size:15px}
+footer{padding:50px 0 70px;color:var(--ink2);font-size:14.5px}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .js .rv{opacity:1;transform:none}
+  .pg,.pr{animation:none!important;opacity:1}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<div class="bar" id="bar"><div class="wrap">
+  <a class="back" href="../../">&larr; Portfolio</a>
+  <nav class="steps" id="steps" aria-label="Levels">
+    <a href="#l1"><i>1</i>The problem</a>
+    <a href="#l2"><i>2</i>The idea</a>
+    <a href="#l3"><i>3</i>Watch it work</a>
+    <a href="#l4"><i>4</i>The plan</a>
+    <a href="#l5"><i>5</i>Proof</a>
+  </nav>
+</div><div class="prog" id="prog"></div></div>
+
+<header class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="wrap">
+    <div class="who">
+      <span class="pill">Product Owner case study</span>
+      <span class="pill">Concept with fictional data</span>
+      <span class="pill">By Farzeen Hamza</span>
+    </div>
+    <h1>How can a bank make sure <em>no trade goes unreported?</em></h1>
+    <p class="lead">Banks must tell the regulator about every derivative trade by the next working day. I designed a safety net of three gates that catches missing, wrong and mismatched reports early. Scroll down to learn it level by level, then watch it work.</p>
+    <a class="cta" href="#l1">Start level 1 &darr;</a>
+
+    <div class="hs" aria-hidden="true">
+      <svg viewBox="0 0 800 150">
+        <line x1="20" y1="80" x2="780" y2="80" stroke="#d5cdbd" stroke-width="4" stroke-dasharray="8 9"/>
+        <g font-family="system-ui,sans-serif" font-weight="800" font-size="14" text-anchor="middle">
+          <rect x="190" y="30" width="86" height="100" rx="18" fill="#d9f4ee" stroke="#0fa58a" stroke-width="3"/><text x="233" y="86" fill="#0b7d68">Gate 0</text>
+          <rect x="357" y="30" width="86" height="100" rx="18" fill="#e1e9ff" stroke="#3b6cf6" stroke-width="3"/><text x="400" y="86" fill="#2a4fc4">Gate 1</text>
+          <rect x="524" y="30" width="86" height="100" rx="18" fill="#ece4ff" stroke="#8b5cf6" stroke-width="3"/><text x="567" y="86" fill="#6a3fd1">Gate 2</text>
+        </g>
+        <g class="pk pg" style="animation-delay:0s"><rect x="20" y="68" width="40" height="24" rx="7" fill="#1fb865"/></g>
+        <g class="pk pg" style="animation-delay:3s"><rect x="20" y="68" width="40" height="24" rx="7" fill="#1fb865"/></g>
+        <g class="pk pg" style="animation-delay:6s"><rect x="20" y="68" width="40" height="24" rx="7" fill="#1fb865"/></g>
+        <g class="pk pr" style="animation-delay:1.5s"><rect x="20" y="68" width="40" height="24" rx="7" fill="#ef4444"/></g>
+        <g class="bell" font-family="system-ui,sans-serif"><circle cx="396" cy="26" r="14" fill="#ef4444"/><text x="396" y="32" text-anchor="middle" font-weight="900" font-size="18" fill="#fff">!</text></g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- LEVEL 1 -->
+<section class="lv" id="l1"><div class="wrap">
+  <div class="kick rv"><b>Level 1</b> The problem</div>
+  <h2 class="rv">One deadline. Three ways to miss it.</h2>
+  <p class="sub rv">When a bank makes a derivative trade, it has until the next working day to report it to an official database. The report is built from many steps, so something can break at any of them.</p>
+
+  <div class="card clock rv">
+    <svg class="ring" viewBox="0 0 200 200" role="img" aria-label="A countdown ring: report due by next working day">
+      <defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" stop-color="#0fa58a"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>
+      <circle class="t" cx="100" cy="100" r="80"/><circle class="p" cx="100" cy="100" r="80"/>
+      <text x="100" y="104" text-anchor="middle" font-size="44" font-weight="900" fill="#1d1b2e">T+1</text>
+      <text x="100" y="128" text-anchor="middle" font-size="13" fill="#5b5870">next working day</text>
+    </svg>
+    <div>
+      <h3>The clock starts when the trade happens</h3>
+      <p style="margin:0;color:var(--ink2)">Not when someone gets round to entering it. If a trade is entered late, the clock is already running. The rule is in <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02012R0648-20160112" target="_blank" rel="noopener noreferrer">EMIR, Article 9</a>.</p>
+    </div>
+  </div>
+
+  <p class="hint rv">Tap a card to see a real example.</p>
+  <div class="fail rv" id="fail">
+    <button class="fc" aria-expanded="false">
+      <span class="tap">tap</span>
+      <div class="ic" style="background:var(--bads)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 8l8 8M16 8l-8 8"/></svg></div>
+      <h3>Never recorded</h3><p>The trade happened, but nobody entered it, so nothing gets reported.</p>
+      <div class="more">In the UK, a firm called Infinox <a href="https://cms.law/en/gbr/legal-updates/FCA-issues-first-fine-for-breach-of-UK-MiFIR-transaction-reporting-regime-key-takeaways-for-firms" target="_blank" rel="noopener noreferrer">sent no reports at all</a> for certain trades made through one account over about six months in 2022 and 2023.</div>
+    </button>
+    <button class="fc" aria-expanded="false">
+      <span class="tap">tap</span>
+      <div class="ic" style="background:var(--warns)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#c98200" stroke-width="2.4" stroke-linecap="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg></div>
+      <h3>Reported wrongly</h3><p>The report is sent, but a detail is wrong or missing, so it gets rejected.</p>
+      <div class="more">The UK regulator found that UBS <a href="https://www.fca.org.uk/publication/final-notices/ubs-ag-2019.pdf" target="_blank" rel="noopener noreferrer">did not send about 3.65 million reports</a> and sent about 83 million with errors, over roughly ten years.</div>
+    </button>
+    <button class="fc" aria-expanded="false">
+      <span class="tap">tap</span>
+      <div class="ic" style="background:var(--g2s)"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="2.4" stroke-linecap="round"><circle cx="8" cy="12" r="5"/><circle cx="16" cy="12" r="5"/></svg></div>
+      <h3>Doesn't match the other bank</h3><p>Both banks report the same trade, but their reports don't line up.</p>
+      <div class="more">In 2022 the EU markets regulator found <a href="https://www.esma.europa.eu/press-news/esma-news/esma-sees-emir-and-sftr-data-quality-improve-following-coordinated-actions" target="_blank" rel="noopener noreferrer">around 5 million derivatives still unpaired</a>, meaning only one side's report could be found.</div>
+    </button>
+  </div>
+
+  <div class="nums">
+    <div class="card num rv"><strong data-n="3.65" data-d="2" data-s=" million">0</strong><span>reports one bank did not send</span><a href="https://www.fca.org.uk/publication/final-notices/ubs-ag-2019.pdf" target="_blank" rel="noopener noreferrer">FCA final notice</a></div>
+    <div class="card num rv"><strong data-n="83" data-d="0" data-s=" million">0</strong><span>reports sent with errors by that bank</span><a href="https://www.fca.org.uk/publication/final-notices/ubs-ag-2019.pdf" target="_blank" rel="noopener noreferrer">FCA final notice</a></div>
+    <div class="card num rv"><strong data-n="5" data-d="0" data-s=" million">0</strong><span>unpaired derivatives across the EU in 2022</span><a href="https://www.esma.europa.eu/press-news/esma-news/esma-sees-emir-and-sftr-data-quality-improve-following-coordinated-actions" target="_blank" rel="noopener noreferrer">ESMA review</a></div>
+  </div>
+  <p class="note rv">The UK regulator's reviews say the causes are usually weak controls: <a href="https://www.fca.org.uk/publications/newsletters/market-watch-81/printable/print" target="_blank" rel="noopener noreferrer">change management, reporting logic, data governance and oversight</a>. That is the gap this project goes after.</p>
+
+  <p class="hint rv" style="margin-top:26px">Words in plain English. Tap to flip.</p>
+  <div class="gloss rv" id="gloss">
+    <button class="gl" aria-pressed="false">Booking<small>Entering the trade into the bank's own system.</small></button>
+    <button class="gl" aria-pressed="false">Trade repository<small>The official database that collects every report. I call it "the regulator's database".</small></button>
+    <button class="gl" aria-pressed="false">UTI<small>A unique trade ID that both banks must use, so their reports can be matched.</small></button>
+    <button class="gl" aria-pressed="false">Drop copy<small>The trading venue's own copy of your trade, sent as it happens.</small></button>
+    <button class="gl" aria-pressed="false">Counterparty<small>The other bank or company on the other side of the trade.</small></button>
+  </div>
+</div></section>
+
+<!-- LEVEL 2 -->
+<section class="lv" id="l2"><div class="wrap">
+  <div class="kick rv"><b>Level 2</b> The idea</div>
+  <h2 class="rv">A safety net with three gates</h2>
+  <p class="sub rv">Each gate asks one simple question at a different moment. Together they cover the whole journey of a trade. Tap a gate to open it.</p>
+
+  <div class="card track rv"><div class="tr">
+    <div class="tn"><div class="bub" style="background:#8a86a0">&#9889;</div><b>Trade happens</b><span>on a venue or by phone</span></div>
+    <div class="ln"></div>
+    <div class="tn"><div class="bub" style="background:var(--g0)">0</div><b>Gate 0</b><span>Was it recorded?</span></div>
+    <div class="ln"></div>
+    <div class="tn"><div class="bub" style="background:var(--g1)">1</div><b>Gate 1</b><span>Is the report right?</span></div>
+    <div class="ln"></div>
+    <div class="tn"><div class="bub" style="background:#8a86a0">&#128230;</div><b>Sent</b><span>to the regulator's database</span></div>
+    <div class="ln"></div>
+    <div class="tn"><div class="bub" style="background:var(--g2)">2</div><b>Gate 2</b><span>What came back?</span></div>
+  </div></div>
+
+  <div class="gates" id="gates">
+    <div class="gate rv" style="border-color:var(--g0)">
+      <button aria-expanded="false"><div class="gi" style="background:var(--g0)">0</div><div><h3>Gate 0: Was every trade recorded, and on time?</h3><div class="pr2">Finds trades that were never entered, or entered late.</div></div><span class="chev">&#9662;</span></button>
+      <div class="body"><div class="cols">
+        <div class="col c-how"><h4>How it checks</h4><ol>
+          <li>Compare an outside record (the venue's copy, broker records, the other bank's confirmation) with what the bank entered.</li>
+          <li>Measure the delay from the moment the trade happened.</li>
+          <li>Raise an alert that shows the time left. It never blocks a good report.</li></ol></div>
+        <div class="col c-src src"><h4>Based on public documents</h4><ul>
+          <li><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02012R0648-20160112" target="_blank" rel="noopener noreferrer">EMIR Art. 9</a>: report by the next working day</li>
+          <li><a href="https://www.fia.org/fia/articles/fia-releases-drop-copy-recommendations" target="_blank" rel="noopener noreferrer">FIA drop copy guide</a></li>
+          <li><a href="https://handbook.fca.org.uk/techstandards/EMIR/2013/reg_del_2013_149_oj/chapter-viii/014.html" target="_blank" rel="noopener noreferrer">Art. 12</a>: confirm trades on time (UK text)</li>
+          <li><a href="https://www.esma.europa.eu/node/204118" target="_blank" rel="noopener noreferrer">ESMA Q&amp;A</a>: call recording is evidence, not booking</li>
+          <li><a href="https://www.fca.org.uk/publications/newsletters/market-watch-81" target="_blank" rel="noopener noreferrer">FCA Market Watch 81</a></li></ul></div>
+        <div class="col c-lim"><h4>Honest limits</h4><ul>
+          <li>A phone deal with no outside record yet cannot be seen. I accept this risk.</li>
+          <li>The other bank's confirmation arrives around the next day, so it is slow.</li>
+          <li>Broker records as a data source is my assumption. I found no official source.</li>
+          <li>Listening to calls with AI is left out on purpose (privacy, rules).</li></ul></div>
+      </div></div>
+    </div>
+
+    <div class="gate rv" style="border-color:var(--g1)">
+      <button aria-expanded="false"><div class="gi" style="background:var(--g1)">1</div><div><h3>Gate 1: Is the report right before it leaves?</h3><div class="pr2">Stops a bad report and says exactly which rule it broke.</div></div><span class="chev">&#9662;</span></button>
+      <div class="body"><div class="cols">
+        <div class="col c-how"><h4>How it checks</h4><ol>
+          <li>Required details are filled in, in the right format.</li>
+          <li>The order is right: a "new trade" report comes before any "change" report.</li>
+          <li>The shared trade ID is there, and agreed with the other bank.</li></ol></div>
+        <div class="col c-src src"><h4>Based on public documents</h4><ul>
+          <li><a href="https://www.esma.europa.eu/sites/default/files/library/esma74-362-2683_emir_refit_validation_rules_reconciliation_tolerances_and_template_for_notifications_of_dq_issues.xlsx" target="_blank" rel="noopener noreferrer">ESMA validation rules</a></li>
+          <li><a href="https://www.esma.europa.eu/sites/default/files/library/esma74-362-2281_final_report_guidelines_emir_refit.pdf" target="_blank" rel="noopener noreferrer">ESMA guidelines</a>: report order</li>
+          <li><a href="https://eur-lex.europa.eu/eli/reg_del/2022/1858/oj/eng" target="_blank" rel="noopener noreferrer">Regulation 2022/1858</a>: what the database checks</li>
+          <li><a href="https://www.financemagnates.com/forex/pairing-and-matching-under-emir-refit-has-gone-live-how-shall-brokers-prepare" target="_blank" rel="noopener noreferrer">Pairing needs the same trade ID</a></li></ul></div>
+        <div class="col c-lim"><h4>Honest limits</h4><ul>
+          <li>It can only know what the database holds if the bank keeps a history of what it sent.</li>
+          <li>The rules in the demo are simplified examples, not official rule numbers.</li>
+          <li>The "agreed trade ID" check is my design choice.</li></ul></div>
+      </div></div>
+    </div>
+
+    <div class="gate rv" style="border-color:var(--g2)">
+      <button aria-expanded="false"><div class="gi" style="background:var(--g2)">2</div><div><h3>Gate 2: What came back, and whose job is it to fix?</h3><div class="pr2">Reads the regulator's feedback, checks our own records first, then routes it.</div></div><span class="chev">&#9662;</span></button>
+      <div class="body"><div class="cols">
+        <div class="col c-how"><h4>How it checks</h4><ol>
+          <li>Read the rejection, or the next day matching result.</li>
+          <li>Compare the original trade, the booking and the sent report.</li>
+          <li><b>Our mistake?</b> Fix it, run Gate 1 again, resend.<br><b>Their difference?</b> The system drafts a message, a person approves and sends it.<br><b>Unclear?</b> A person looks.</li></ol></div>
+        <div class="col c-src src"><h4>Based on public documents</h4><ul>
+          <li><a href="https://webiis08.mondaq.com/uk/financial-services/1722536/pairing-and-matching-under-emir-refit" target="_blank" rel="noopener noreferrer">How pairing and matching work</a></li>
+          <li><a href="https://handbook.fca.org.uk/handbook/EMIRR/2/3.html" target="_blank" rel="noopener noreferrer">FCA EMIRR 2.3</a>: reconciliation feedback (UK text)</li>
+          <li><a href="https://www.spglobal.com/market-intelligence/en/news-insights/research/emir-refit-reconcilable-fields-esma-data-quality-report" target="_blank" rel="noopener noreferrer">Matchable fields grew from 53 to 149</a></li></ul></div>
+        <div class="col c-lim"><h4>Honest limits</h4><ul>
+          <li>Some delays or errors may need to be told to the authority. Gate 2 only prompts a person to check. I still need to confirm the exact guideline section.</li>
+          <li>The other bank may answer slowly, so open cases need tracking.</li></ul></div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="rule">
+    <div class="rv"><b>One rulebook behind all gates</b>Every rule has a source link, an owner and a version. When the law changes, update it in one place.</div>
+    <div class="rv"><b>One clock behind all gates</b>It starts when the trade happens, and everyone sees the same time left.</div>
+  </div>
+</div></section>
+
+<!-- LEVEL 3 -->
+<section class="lv" id="l3"><div class="wrap">
+  <div class="kick rv"><b>Level 3</b> Watch it work</div>
+  <h2 class="rv">Send a trade through the gates</h2>
+  <p class="sub rv">Pick a trade. Green means all good. Red means a problem and a blinking alert. Amber means a person needs to decide. Click any parcel to see what is going on in plain words.</p>
+
+  <div class="card sim rv">
+    <div class="ctl" id="ctl"></div>
+    <div class="stage"><svg id="svg" viewBox="0 0 1000 400" role="img" aria-label="Animated map of the three gates"></svg></div>
+    <div class="legend"><span><i style="background:#4f6df5"></i>Moving</span><span><i style="background:#1fb865"></i>All good</span><span><i style="background:#ef4444"></i>Problem</span><span><i style="background:#f5a524"></i>Waiting for a person</span><span>Fictional trades only. Slide sideways on a phone.</span></div>
+    <div class="panel">
+      <div class="pp" id="pp"><div class="empty"><big>&#128070;</big>Pick a trade above, then click its parcel to follow it.</div></div>
+      <div class="pp" id="pq"><h3>Plain words</h3><p class="meta">What each place on the map does. Click a place.</p><div id="nodeinfo" style="font-size:15.5px;color:var(--ink2)">Click any box on the map.</div></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- LEVEL 4 -->
+<section class="lv" id="l4"><div class="wrap">
+  <div class="kick rv"><b>Level 4</b> The plan</div>
+  <h2 class="rv">From idea to build, step by step</h2>
+  <p class="sub rv">As a Product Owner I would build the safest and most valuable pieces first. Tap a stepping stone to see the user story and what "done" means. This order is my proposal, and effort sizes are my guesses.</p>
+  <div id="plan" class="rv"></div>
+  <div id="story" class="story rv" aria-live="polite"></div>
+  <p class="note rv">Sprints here are illustrative: two weeks each, with no real team speed known.</p>
+
+  <h3 style="font-size:26px;margin:44px 0 4px" class="rv">The key decision</h3>
+  <p class="sub rv" style="margin-bottom:6px">Should Gate 0 stop a report until the trade is confirmed, or only raise an alert?</p>
+  <div class="dec rv">
+    <div class="opt"><h3>A. Block</h3><div>Hold every report until an outside record matches.</div><ul><li>Feels safe, but a slow confirmation could make a perfectly good report late.</li><li>Lateness is the very thing we want to prevent.</li></ul></div>
+    <div class="opt pick"><span class="rb">MY CHOICE</span><h3>B. Watch and alert</h3><div>Send valid reports on time. Raise an alert for anything missing, late or unmatched.</div><ul><li>A missing trade cannot be reported anyway, so an early alert is what helps.</li><li>Risks: alerts ignored (fix: escalation and the clock), too many alerts (fix: tune the limits).</li></ul></div>
+  </div>
+  <div class="ask rv"><b>What I would ask the team next</b><ul><li>Start with electronic trades, where a fast outside record exists. Agree?</li><li>Which outside records really exist, and who owns them?</li><li>What alert limits, and who gets escalations?</li></ul></div>
+</div></section>
+
+<!-- LEVEL 5 -->
+<section class="lv" id="l5"><div class="wrap">
+  <div class="kick rv"><b>Level 5</b> Proof</div>
+  <h2 class="rv">How this was made, and what it is not</h2>
+  <div class="made rv" style="margin-top:18px">
+    <div style="background:var(--g0s)"><h3>My work</h3><ul>
+      <li>The problem and the questions to ask</li>
+      <li>The idea of three gates and what each one checks</li>
+      <li>The workflow, first drawn on paper</li>
+      <li>Decisions: monitor not block, electronic trades first, a person approves anything sent outside the bank</li></ul></div>
+    <div style="background:var(--g1s)"><h3>Where I used AI tools</h3><ul>
+      <li>Gathering and consolidating the public regulations</li>
+      <li>Drawing the visuals and building this page</li></ul>
+      <p class="note" style="margin-bottom:0">Everything from a public document has a link. Design choices are marked as mine.</p></div>
+  </div>
+  <p class="sub rv" style="margin:26px 0 12px">Honest limits of this project</p>
+  <ul class="honest rv">
+    <li>A concept, not a built or tested system.</li>
+    <li>All trades, names and numbers in the demo are made up.</li>
+    <li>It does not describe any real bank's systems or processes.</li>
+    <li>No interviews with users yet. Users here are my assumptions: operations analysts, compliance officers and desk heads.</li>
+    <li>Still to confirm: the exact wording about confirming trades "electronically where available" in Article 12, an ESMA answer on trades unconfirmed for over five business days, and the guideline section on telling authorities about errors.</li>
+  </ul>
+
+  <details class="srcs rv"><summary>All sources (click to open)</summary>
+    <ul>
+      <li><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02012R0648-20160112" target="_blank" rel="noopener noreferrer">EMIR, consolidated text</a></li>
+      <li><a href="https://eur-lex.europa.eu/eli/reg_del/2022/1858/oj/eng" target="_blank" rel="noopener noreferrer">Regulation (EU) 2022/1858</a></li>
+      <li><a href="https://handbook.fca.org.uk/techstandards/EMIR/2013/reg_del_2013_149_oj/chapter-viii/014.html" target="_blank" rel="noopener noreferrer">Regulation 149/2013, Article 12 (UK text)</a></li>
+      <li><a href="https://handbook.fca.org.uk/handbook/EMIRR/2/3.html" target="_blank" rel="noopener noreferrer">FCA Handbook EMIRR 2.3 (UK text)</a></li>
+      <li><a href="https://www.esma.europa.eu/sites/default/files/library/esma74-362-2281_final_report_guidelines_emir_refit.pdf" target="_blank" rel="noopener noreferrer">ESMA EMIR Refit guidelines</a></li>
+      <li><a href="https://www.esma.europa.eu/sites/default/files/library/esma74-362-2683_emir_refit_validation_rules_reconciliation_tolerances_and_template_for_notifications_of_dq_issues.xlsx" target="_blank" rel="noopener noreferrer">ESMA validation rules and tolerances</a></li>
+      <li><a href="https://www.esma.europa.eu/press-news/esma-news/esma-sees-emir-and-sftr-data-quality-improve-following-coordinated-actions" target="_blank" rel="noopener noreferrer">ESMA data quality review, 2022</a></li>
+      <li><a href="https://www.esma.europa.eu/node/204118" target="_blank" rel="noopener noreferrer">ESMA Q&amp;A on recording calls</a></li>
+      <li><a href="https://www.fca.org.uk/publication/final-notices/ubs-ag-2019.pdf" target="_blank" rel="noopener noreferrer">FCA final notice: UBS, 2019</a></li>
+      <li><a href="https://www.fca.org.uk/publications/newsletters/market-watch-81" target="_blank" rel="noopener noreferrer">FCA Market Watch 81</a></li>
+      <li><a href="https://cms.law/en/gbr/legal-updates/FCA-issues-first-fine-for-breach-of-UK-MiFIR-transaction-reporting-regime-key-takeaways-for-firms" target="_blank" rel="noopener noreferrer">CMS summary: Infinox decision</a></li>
+      <li><a href="https://www.fia.org/fia/articles/fia-releases-drop-copy-recommendations" target="_blank" rel="noopener noreferrer">FIA drop copy recommendations</a></li>
+      <li><a href="https://www.financemagnates.com/forex/pairing-and-matching-under-emir-refit-has-gone-live-how-shall-brokers-prepare" target="_blank" rel="noopener noreferrer">Finance Magnates: pairing and matching</a></li>
+      <li><a href="https://webiis08.mondaq.com/uk/financial-services/1722536/pairing-and-matching-under-emir-refit" target="_blank" rel="noopener noreferrer">TRAction: pairing and matching</a></li>
+      <li><a href="https://www.spglobal.com/market-intelligence/en/news-insights/research/emir-refit-reconcilable-fields-esma-data-quality-report" target="_blank" rel="noopener noreferrer">S&amp;P Global: matchable fields</a></li>
+    </ul>
+  </details>
+</div></section>
+</main>
+<footer><div class="wrap">Product Owner case study by Farzeen Hamza. Concept with fictional data. <a href="../../">Back to portfolio</a></div></footer>
+
+<script>
+(function(){
+"use strict";
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* reveal on scroll */
+var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);if(e.target.querySelector&&e.target.querySelector('.ring'))e.target.classList.add('in');}})},{threshold:.12}):null;
+$$('.rv').forEach(function(el){if(io)io.observe(el);else el.classList.add('in')});
+
+/* count up */
+function countUp(el){var n=parseFloat(el.dataset.n),d=+el.dataset.d,s=el.dataset.s||'';if(RM){el.textContent=n.toFixed(d)+s;return}var t0=null;function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1400);var e=1-Math.pow(1-p,3);el.textContent=(n*e).toFixed(d)+s;if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+var io2=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){countUp(e.target);io2.unobserve(e.target)}})},{threshold:.5}):null;
+$$('[data-n]').forEach(function(el){if(io2)io2.observe(el);else countUp(el)});
+
+/* simple toggles */
+$$('#fail .fc').forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')==='true'?'false':'true')})});
+$$('#gloss .gl').forEach(function(b){b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true')})});
+$$('#gates .gate>button').forEach(function(b){b.addEventListener('click',function(){var g=b.parentNode,o=g.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false')})});
+
+/* journey bar */
+var links=$$('#steps a'),secs=links.map(function(a){return $(a.getAttribute('href'))});
+function upd(){var y=window.scrollY+120,cur=-1;secs.forEach(function(s,i){if(s.offsetTop<=y)cur=i});
+ links.forEach(function(a,i){a.classList.toggle('on',i===cur);a.classList.toggle('done',i<cur)});
+ var h=document.documentElement.scrollHeight-window.innerHeight;$('#prog').style.width=(h>0?Math.min(100,window.scrollY/h*100):0)+'%';
+ var on=$('#steps a.on');if(on&&on.scrollIntoView&&window.innerWidth<700){var c=$('#steps');c.scrollLeft=on.offsetLeft-20}}
+window.addEventListener('scroll',upd,{passive:true});upd();
+
+/* ===== simulation ===== */
+var NS='http://www.w3.org/2000/svg';
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+var W=128,H=74;
+var N={
+ ev:{x:85,y:110,t:'Trade happens',s:'on a venue or by phone',c:'#8a86a0',info:'A trade is agreed. From this moment the reporting clock is running.'},
+ g0:{x:255,y:110,t:'Gate 0',s:'Was it recorded?',c:'#0fa58a',g:1,info:'Gate 0 compares an outside record of the trade with what the bank entered. It raises an alert if a trade is missing or late. It never blocks a good report.'},
+ bk:{x:425,y:110,t:'Booked',s:'in the bank\'s system',c:'#8a86a0',info:'The trade is entered in the bank\'s own system. The report is built from this record.'},
+ g1:{x:595,y:110,t:'Gate 1',s:'Is the report right?',c:'#3b6cf6',g:1,info:'Gate 1 checks the report before it leaves: details filled in, right format, right order, and the shared trade ID. It names the exact rule if something fails.'},
+ rp:{x:765,y:110,t:'Regulator\'s',s:'database',c:'#8a86a0',info:'The official database (trade repository). It accepts or rejects each report, and later tells both banks whether their reports match.'},
+ ok:{x:925,y:110,t:'Accepted',s:'and matched',c:'#1fb865',info:'The report is accepted and, when both banks report, the two sides match. Done, well before the deadline.'},
+ ra:{x:595,y:300,t:'Route A',s:'we fix our mistake',c:'#8b5cf6',info:'Our own error. Correct it, run Gate 1 again, then resend. This can be automatic.'},
+ g2:{x:765,y:300,t:'Gate 2',s:'What came back?',c:'#8b5cf6',g:1,info:'Gate 2 reads the regulator\'s feedback, checks our own records first, then decides: our mistake (Route A), the other bank\'s difference (Route B), or unclear (a person looks).'},
+ rb:{x:925,y:300,t:'Route B',s:'ask the other bank',c:'#8b5cf6',info:'The two banks disagree. The system only drafts the message. A person approves and sends it, and both sides agree which report is wrong.'}
+};
+var E=[['ev','g0'],['g0','bk'],['bk','g1'],['g1','rp'],['rp','ok'],['rp','g2'],['g2','ra'],['ra','g1'],['g2','rb'],['rb','ok']];
+var svg=$('#svg'),gE=el('g',{},svg),gN=el('g',{},svg),gB=el('g',{},svg),gP=el('g',{},svg);
+E.forEach(function(e){var a=N[e[0]],b=N[e[1]],d;
+ if(a.y===b.y)d='M'+(a.x+W/2)+' '+a.y+' L'+(b.x-W/2)+' '+b.y;
+ else if(a.x===b.x)d='M'+a.x+' '+(a.y<b.y?a.y+H/2:a.y-H/2)+' L'+b.x+' '+(a.y<b.y?b.y-H/2:b.y+H/2);
+ else if(a.y===300&&b.y===300)d='M'+(a.x-W/2)+' '+a.y+' L'+(b.x+W/2)+' '+b.y;
+ else d='M'+a.x+' '+(a.y<b.y?a.y+H/2:a.y-H/2)+' L'+b.x+' '+(a.y<b.y?b.y-H/2:b.y+H/2);
+ el('path',{d:d,class:'e'},gE)});
+/* fix straight edges for g2->ra (left), g2->rb (right), rb->ok (up), ra->g1 (up) */
+gE.innerHTML='';
+function P(d){el('path',{d:d,class:'e'},gE)}
+P('M149 110H191');P('M319 110H361');P('M489 110H531');P('M659 110H701');P('M829 110H861');
+P('M765 147V263');P('M701 300H659');P('M595 263V147');P('M829 300H861');P('M925 263V147');
+Object.keys(N).forEach(function(k){var n=N[k],g=el('g',{class:'nd'+(n.g?' g':''),'data-k':k,tabindex:0,role:'button','aria-label':n.t+' '+n.s},gN);
+ el('rect',{class:'b',x:n.x-W/2,y:n.y-H/2,width:W,height:H,rx:20,stroke:n.c},g);
+ el('rect',{x:n.x-W/2,y:n.y-H/2,width:W,height:H,rx:20,fill:n.c,opacity:n.g?.10:.06},g);
+ var t=el('text',{class:'t',x:n.x,y:n.y-3},g);t.textContent=n.t;var s=el('text',{class:'s',x:n.x,y:n.y+16},g);s.textContent=n.s;
+ n.el=g;
+ function show(){$('#nodeinfo').innerHTML='<b style="color:var(--ink)">'+n.t+' '+n.s+'</b><br>'+n.info}
+ g.addEventListener('click',show);g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();show()}})});
+
+/* scenarios (all fictional) */
+var SC=[
+ {id:'T-1001',name:'Clean trade',col:'#1fb865',what:'Interest rate swap, 5 million EUR',who:'Bank X',steps:[
+  {n:'ev',tm:'+0 min',t:'run',m:'The trade is agreed on an electronic venue. The clock starts.'},
+  {n:'g0',tm:'+2 min',t:'ok',m:'Gate 0: the venue\'s copy matches a booking. Nothing missing.'},
+  {n:'bk',tm:'+3 min',t:'run',m:'Booked in the bank\'s system.'},
+  {n:'g1',tm:'+10 min',t:'ok',m:'Gate 1: every check passed. Trade ID present.'},
+  {n:'rp',tm:'+11 min',t:'run',m:'Report sent to the regulator\'s database.'},
+  {n:'ok',tm:'+1 day',t:'done',m:'Accepted. Both banks\' reports match. Done with time to spare.'}]},
+ {id:'T-1002',name:'Missing booking',col:'#ef4444',what:'FX swap, 2 million USD',who:'Bank Y',steps:[
+  {n:'ev',tm:'+0 min',t:'run',m:'The venue records a trade. Nobody enters it in the bank\'s system.'},
+  {n:'g0',tm:'+45 min',t:'alert',m:'Gate 0 ALERT: the venue\'s copy has no matching booking after 45 minutes. 23 hours left to report.',say:'Venue record found, bank booking not found.',fix:'Missing booking. A person enters the trade now.',btn:'Book the trade now'},
+  {n:'bk',tm:'+1 h',t:'run',m:'The trade is booked. Because the clock started at the trade, we can see it was 45 minutes late.'},
+  {n:'g1',tm:'+1 h',t:'ok',m:'Gate 1: all checks passed.'},
+  {n:'rp',tm:'+1 h',t:'run',m:'Report sent.'},
+  {n:'ok',tm:'+1 day',t:'done',m:'Accepted. Without Gate 0 this trade might never have been reported.'}]},
+ {id:'T-1003',name:'Fails the check',col:'#ef4444',what:'Commodity swap, 800,000 EUR',who:'Bank Z',steps:[
+  {n:'ev',tm:'+0 min',t:'run',m:'Trade agreed.'},
+  {n:'g0',tm:'+3 min',t:'ok',m:'Gate 0: matched to a booking.'},
+  {n:'bk',tm:'+4 min',t:'run',m:'Booked, but the other bank\'s ID field was left empty.'},
+  {n:'g1',tm:'+12 min',t:'alert',m:'Gate 1 ALERT: the report is held back. Rule failed: counterparty ID is empty.',say:'Rule failed: "Counterparty ID must be filled in."',fix:'Fix the source data. The report is then checked again automatically.',btn:'Fix the missing ID'},
+  {n:'g1',tm:'+30 min',t:'ok',m:'Gate 1: checked again after the fix. All passed.'},
+  {n:'rp',tm:'+31 min',t:'run',m:'Report sent.'},
+  {n:'ok',tm:'+1 day',t:'done',m:'Accepted.'}]},
+ {id:'T-1004',name:'Rejected by database',col:'#ef4444',what:'Equity swap, 3 million EUR',who:'Bank X',steps:[
+  {n:'ev',tm:'+0 min',t:'run',m:'A change to an earlier trade is agreed.'},
+  {n:'g0',tm:'+2 min',t:'ok',m:'Gate 0: matched to a booking.'},
+  {n:'bk',tm:'+5 min',t:'run',m:'Booked.'},
+  {n:'g1',tm:'+9 min',t:'ok',m:'Gate 1: format is fine.'},
+  {n:'rp',tm:'+10 min',t:'alert',m:'The regulator\'s database REJECTED it: "Original Not Found". It never saw the first report.',say:'Rejected: "Original Not Found". A change was sent, but the database has no first report for this trade.',fix:'Gate 2 checks our records and finds the first report was never sent. Our mistake, so Route A.',btn:'Let Gate 2 look'},
+  {n:'g2',tm:'+11 min',t:'run',m:'Gate 2: compared the trade, the booking and the sent report. Cause found, our own mistake.'},
+  {n:'ra',tm:'+15 min',t:'run',m:'Route A: send the first report, then the change, in the right order.'},
+  {n:'g1',tm:'+16 min',t:'ok',m:'Gate 1: checked again. Order is now correct.'},
+  {n:'rp',tm:'+17 min',t:'run',m:'Both reports resent.'},
+  {n:'ok',tm:'+1 day',t:'done',m:'Accepted. Fixed on the same day, no late report.'}]},
+ {id:'T-1005',name:'Doesn\'t match',col:'#f5a524',what:'Interest rate swap, 10 million EUR',who:'Bank Y',steps:[
+  {n:'ev',tm:'+0 min',t:'run',m:'Trade agreed.'},
+  {n:'g0',tm:'+2 min',t:'ok',m:'Gate 0: matched to a booking.'},
+  {n:'bk',tm:'+4 min',t:'run',m:'Booked.'},
+  {n:'g1',tm:'+9 min',t:'ok',m:'Gate 1: all checks passed.'},
+  {n:'rp',tm:'+10 min',t:'run',m:'Accepted by the database, but not yet matched with the other bank.'},
+  {n:'g2',tm:'+1 day',t:'alert',m:'Next day feedback: UNPAIRED. The other bank used a different trade ID.',say:'Unpaired: the two reports carry different trade IDs, so the database cannot match them.',fix:'Our records are correct, so this is Route B. The system drafts a message and a person approves it.',btn:'See the drafted message'},
+  {n:'rb',tm:'+1 day',t:'human',m:'Route B: a message is drafted. A person must read it and approve before it is sent.',say:'Draft to Bank Z: "Our reports for this trade carry different trade IDs. Please confirm which ID is correct so both of us can report the same one."',fix:'Nothing is sent until a person approves.',btn:'Approve and send'},
+  {n:'rb',tm:'+2 days',t:'run',m:'The other bank confirms its report was wrong and corrects it.'},
+  {n:'ok',tm:'+2 days',t:'done',m:'Reports now match. Both banks agreed which one was wrong.'}]}
+];
+var COL={run:'#4f6df5',ok:'#1fb865',done:'#1fb865',alert:'#ef4444',human:'#f5a524'};
+var speed=1,paused=false,pk={},sel=null,counts={ok:0,bad:0},uid=0;
+var ctl=$('#ctl');
+function btn(txt,cls,fn,dot){var b=document.createElement('button');b.className='tb '+(cls||'');b.innerHTML=(dot?'<span class="d" style="background:'+dot+'"></span>':'')+txt;b.addEventListener('click',fn);ctl.appendChild(b);return b}
+SC.forEach(function(s,i){btn(s.id+' '+s.name,'',function(){release(i)},s.col)});
+btn('Send all five','sm',function(){SC.forEach(function(_,i){setTimeout(function(){release(i)},i*1100/speed)})});
+var bp=btn('Pause','sm',function(){paused=!paused;bp.textContent=paused?'Resume':'Pause'});
+btn('Clear','sm',reset);
+var sp=document.createElement('div');sp.className='sp';sp.innerHTML='<label>Speed <select id="spd"><option value="0.6">Slow</option><option value="1" selected>Normal</option><option value="2">Fast</option></select></label><div class="cnt"><span id="c1" style="background:var(--oks);color:#0c7a3f">Accepted 0</span><span id="c2" style="background:var(--bads);color:#b91c1c">Need attention 0</span></div>';ctl.appendChild(sp);
+$('#spd').addEventListener('change',function(e){speed=parseFloat(e.target.value);svg.style.setProperty('--mv',(.9/speed)+'s')});
+function counters(){var bad=0;Object.keys(pk).forEach(function(k){var t=pk[k].status;if(t==='alert'||t==='human')bad++});$('#c1').textContent='Accepted '+counts.ok;$('#c2').textContent='Need attention '+bad}
+function reset(){Object.keys(pk).forEach(function(k){if(pk[k].g.parentNode)pk[k].g.parentNode.removeChild(pk[k].g);if(pk[k].b&&pk[k].b.parentNode)pk[k].b.parentNode.removeChild(pk[k].b)});pk={};sel=null;counts.ok=0;layout();counters();draw();hot()}
+function release(i){
+ for(var k in pk){if(pk[k].si===i&&!pk[k].fin){select(k);return}}
+ var s=SC[i],id='p'+(++uid),g=el('g',{class:'pkg'},gP);
+ var r=el('rect',{x:0,y:0,width:64,height:30,rx:9,fill:COL.run},g);var t=el('text',{x:32,y:20},g);t.textContent=s.id;
+ g.addEventListener('click',function(){select(id)});
+ var p={id:id,si:i,s:s,i:-1,g:g,r:r,node:'ev',status:'run',wait:300,log:[],fin:false,human:false,b:null,hold:false};
+ pk[id]=p;layout();g.style.transition='none';placeNow(p);void g.getBoundingClientRect();g.style.transition='';
+ select(id);counters();step(p)}
+function pos(p){var n=N[p.node],same=Object.keys(pk).filter(function(k){return pk[k].node===p.node&&pk[k].g.parentNode}),idx=same.indexOf(p.id),c=same.length;
+ return {x:n.x-32+(idx-(c-1)/2)*70,y:n.y+H/2-10}}
+function layout(){Object.keys(pk).forEach(function(k){var q=pos(pk[k]);pk[k].g.style.transform='translate('+q.x+'px,'+q.y+'px)'})}
+function placeNow(p){var q=pos(p);p.g.style.transform='translate('+q.x+'px,'+q.y+'px)'}
+function step(p){p.i++;var st=p.s.steps[p.i];if(!st){p.fin=true;return}
+ p.node=st.n;layout();
+ var done=st.t==='done';p.status=st.t==='done'?'ok':st.t;
+ p.r.setAttribute('fill',COL[st.t]);
+ p.log.push({tm:st.tm,t:st.t,m:st.m});
+ p.cur=st;
+ if(st.t==='alert'||st.t==='human'){p.hold=true;badge(p);p.g.classList.remove('shake');void p.g.getBoundingClientRect();if(st.t==='alert')p.g.classList.add('shake')}
+ else{p.hold=false;unbadge(p)}
+ if(done){p.fin=true;p.status='ok';counts.ok++;p.wait=2800;p.leave=true}
+ else if(!p.hold)p.wait=1500;
+ counters();hot();if(sel===p.id)draw()}
+function badge(p){unbadge(p);var n=N[p.node],b=el('g',{class:'alertb',tabindex:0,role:'button','aria-label':'Alert, click to read'},gB);
+ el('circle',{cx:n.x+W/2-6,cy:n.y-H/2+4,r:15,fill:p.status==='human'?'#f5a524':'#ef4444'},b);var t=el('text',{x:n.x+W/2-6,y:n.y-H/2+10,'text-anchor':'middle','font-size':20,'font-weight':900,fill:'#fff'},b);t.textContent='!';
+ b.addEventListener('click',function(){select(p.id)});b.addEventListener('keydown',function(e){if(e.key==='Enter')select(p.id)});p.b=b}
+function unbadge(p){if(p.b&&p.b.parentNode)p.b.parentNode.removeChild(p.b);p.b=null}
+function hot(){Object.keys(N).forEach(function(k){N[k].el.setAttribute('class','nd'+(N[k].g?' g':''))});
+ Object.keys(pk).forEach(function(k){var p=pk[k];if(!p.g.parentNode)return;var c=p.status==='alert'||p.status==='human'?' hot bad':p.status==='ok'?' hot ok':' hot';var n=N[p.node].el;n.setAttribute('class',n.getAttribute('class')+c)});
+ $$('.pkg').forEach(function(g){g.classList.remove('sel')});if(sel&&pk[sel])pk[sel].g.classList.add('sel')}
+function select(id){sel=id;hot();draw()}
+function human(p){if(!p.hold)return;p.hold=false;unbadge(p);var st=p.cur;p.status='run';p.r.setAttribute('fill',COL.run);p.log.push({tm:st.tm,t:'run',m:'A person acted: '+(st.btn||'approved')+'.'});p.wait=700;counters();hot();draw()}
+function draw(){var box=$('#pp'),p=sel&&pk[sel];if(!p){box.innerHTML='<div class="empty"><big>&#128070;</big>Pick a trade above, then click its parcel to follow it.</div>';return}
+ var s=p.s,st=p.cur||{},h='<h3>'+s.id+' '+s.name+'</h3><div class="meta">Fictional trade</div><dl><dt>What</dt><dd>'+s.what+'</dd><dt>With</dt><dd>'+s.who+'</dd><dt>Deadline</dt><dd>End of the next working day</dd><dt>Now at</dt><dd>'+N[p.node].t+' '+N[p.node].s+'</dd></dl>';
+ if(p.hold&&st.say){h+='<div class="say" style="background:'+(p.status==='human'?'var(--warns)':'var(--bads)')+'"><b>'+(p.status==='human'?'Needs a person':'Problem')+'</b>'+st.say+'</div><div class="say" style="background:var(--bg)"><b>What happens next</b>'+st.fix+'</div><button class="act" id="act">'+st.btn+'</button>'}
+ else if(p.fin&&p.status==='ok'){h+='<div class="say" style="background:var(--oks)"><b>All good</b>Accepted and done.</div>'}
+ h+='<ul class="tl" style="margin-top:10px">'+p.log.map(function(l){return '<li><i style="background:'+COL[l.t]+'"></i><time>'+l.tm+'</time><span>'+l.m+'</span></li>'}).join('')+'</ul>';
+ box.innerHTML=h;var a=$('#act');if(a)a.addEventListener('click',function(){human(p)})}
+/* ticker */
+setInterval(function(){if(paused)return;var dt=100*speed;Object.keys(pk).forEach(function(k){var p=pk[k];if(p.hold)return;if(p.leave&&p.wait<=0)return;p.wait-=dt;if(p.wait<=0){if(p.leave){p.leave=false;p.g.style.opacity=0;setTimeout(function(){if(p.g.parentNode)p.g.parentNode.removeChild(p.g);delete pk[k];if(sel===k){sel=null;draw()}layout();counters();hot()},700);return}step(p)}})},100);
+$('#svg').addEventListener('click',function(e){if(e.target===svg){}});
+
+/* plan */
+var PLAN=[
+ {s:'Sprint 1',items:[
+  {n:1,t:'Deadline clock',v:'High',r:'High',e:'Small',d:'None',as:'an analyst',i:'the clock to start when the trade happened',so:'I always see the true time left',ac:['The clock starts at the trade time, not the booking time','It is visible at every step','A warning appears at a set share of the window and escalates if nothing happens']},
+  {n:2,t:'Rulebook with source links',v:'High',r:'High',e:'Medium',d:'None',as:'a product owner',i:'every rule held in one versioned library with a source link',so:'a change in the law is updated in one place',ac:['Each rule has a source link, an owner, a start date and a version','Compliance signs off every change','All three gates read from this library']}]},
+ {s:'Sprint 2',items:[
+  {n:3,t:'Missing trade alerts (electronic)',v:'High',r:'High',e:'Medium',d:'1, 2',as:'an operations analyst',i:'an alert when an outside record has no matching booking',so:'I can book the trade before the deadline',ac:['The alert appears within the set time after the outside record arrives','It shows the trade, the record and the time left','It stays open until a matching booking exists']},
+  {n:4,t:'Booking delay report',v:'Medium',r:'Medium',e:'Small',d:'3',as:'a compliance officer',i:'booking delay measured from the moment of the trade',so:'I can see which products or desks book late',ac:['Delay = booking time minus trade time','Late trades are flagged but still reported on time','A daily summary shows counts by product']}]},
+ {s:'Sprint 3',items:[
+  {n:5,t:'Audit trail',v:'Medium',r:'High',e:'Medium',d:'2',as:'a compliance officer',i:'a record of every check, decision and approval with the rule version used',so:'I can show a regulator what was checked and when',ac:['Every step is logged with time, result and rule version','Approvals show who and when','The log can be exported']},
+  {n:6,t:'Pre-send checks (Gate 1)',v:'High',r:'Medium',e:'Medium',d:'2',as:'an analyst',i:'invalid reports stopped before sending, with the failed rule named',so:'I fix the source data instead of guessing',ac:['Required details, formats, order and trade ID are checked','A failure names the rule, the field and the source record, and nothing is sent','After the fix the report is checked again automatically']}]},
+ {s:'Sprint 4',items:[
+  {n:7,t:'Sort the feedback (Gate 2)',v:'High',r:'Medium',e:'Large',d:'6',as:'an analyst',i:'rejections and unmatched trades sorted into "our mistake" or "their difference" after an internal check',so:'I know who has to act',ac:['The trade, the booking and the sent report are shown side by side','A suggested sort comes with reasons, and a person can override it','Unclear cases go to a person']}]},
+ {s:'Sprint 5',items:[
+  {n:8,t:'Drafted messages, approved by a person',v:'Medium',r:'Medium',e:'Medium',d:'7',as:'a compliance officer',i:'drafted messages to other banks to need human approval',so:'nothing goes outside the bank unreviewed',ac:['The system can only draft, never send','Who approved and when is recorded','The draft names the trade, the trade ID and exactly what to confirm']},
+  {n:9,t:'Trade ID agreed before sending',v:'Medium',r:'Medium',e:'Medium',d:'6',as:'an analyst',i:'the shared trade ID agreed with the other bank before I send',so:'the two reports can be paired',ac:['A trade ID is present before sending','Agreement status is visible','A mismatch holds the report for a person to look at']}]},
+ {s:'Later',items:[
+  {n:10,t:'Phone trades',v:'Medium',r:'High',e:'Large',d:'3 and a discovery step',as:'an analyst',i:'alerts for phone trades too, using confirmations and broker records',so:'trades without a venue copy are also covered',ac:['First find out which records really exist for phone trades','Match confirmations to bookings','Alert if no record or booking exists by the cut-off time']}]}
+];
+var plan=$('#plan'),story=$('#story'),all=[];
+PLAN.forEach(function(sp){var row=document.createElement('div');row.className='sprint';row.innerHTML='<b>'+sp.s+'</b>';var w=document.createElement('div');w.className='stones';sp.items.forEach(function(it){all.push(it);var b=document.createElement('button');b.className='stone';b.setAttribute('aria-pressed','false');b.innerHTML='<i>'+it.n+'</i>'+it.t;b.addEventListener('click',function(){show(it,b)});it.b=b;w.appendChild(b)});row.appendChild(w);plan.appendChild(row)});
+function show(it,b){all.forEach(function(x){x.b.setAttribute('aria-pressed',x===it?'true':'false')});
+ story.innerHTML='<h3>'+it.n+'. '+it.t+'</h3><p class="as">As '+it.as+', I want <b>'+it.i+'</b>, so that '+it.so+'.</p><div class="chips"><span class="chip">Value: '+it.v+'</span><span class="chip">Risk reduced: '+it.r+'</span><span class="chip">Effort: '+it.e+'</span><span class="chip">Needs first: '+it.d+'</span></div><b>Done when</b><ul>'+it.ac.map(function(a){return '<li>'+a+'</li>'}).join('')+'</ul>'}
+show(all[0],all[0].b);
+})();
+</script>
+</body>
+</html>
