@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MiracleHunt | A job search tool designed and launched by Farzeen Hamza</title>
-<meta name="description" content="MiracleHunt is a private job search tool I designed and use every day. It turns a job hunt into a path with four levels: Discover, Build, Ship, Learn. AI helped with the coding. Live demo in person.">
+<meta name="description" content="MiracleHunt is a private job search product I designed and launched for myself. It searches, ranks and prepares applications across 10 countries, and I review and submit. AI helped with the coding. Live demo in person.">
 <style>
 :root{
   --bg:#0a1020;--bg2:#101a33;--ink:#eaf2ff;--ink2:#9fb1d0;--card:#111c38;--line:#23325a;
@@ -66,6 +66,24 @@ footer{padding:60px 0 80px;color:var(--ink2);font-size:15px}
 .js .rv.in{opacity:1;transform:none}
 @media (max-width:820px){.path{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.glow{animation:none}.js .rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+.shot{position:relative}
+.mk{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;background:var(--gold);color:#2a1d00;font-weight:800;display:grid;place-items:center;box-shadow:0 0 0 0 rgba(255,217,138,.7);animation:pulse 2.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 14px rgba(255,217,138,0)}100%{box-shadow:0 0 0 0 rgba(255,217,138,0)}}
+.legend{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.legend li{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px;color:var(--ink2)}
+.legend b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#2a1d00;display:grid;place-items:center;font-size:14px}
+.legend strong{color:var(--ink)}
+.flow{padding:30px 0 0}
+.flow svg{width:100%;height:auto;display:block}
+.pk{animation:run 7.2s linear infinite;opacity:0}
+@keyframes run{0%{transform:translateX(0);opacity:0}6%{opacity:1}82%{opacity:1}100%{transform:translateX(660px);opacity:0}}
+details.more{margin-top:6px;max-width:700px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+details.more summary{cursor:pointer;font-weight:700;color:var(--ice)}
+details.more p{margin:10px 0 0;color:var(--ink2)}
+section.lv{padding:56px 0 8px}
+@media (max-width:820px){.legend{grid-template-columns:1fr}.mk{width:24px;height:24px;font-size:13px}}
+@media (prefers-reduced-motion:reduce){.pk,.mk{animation:none}.pk{opacity:1}}
 </style>
 </head>
 <body>
@@ -74,10 +92,14 @@ footer{padding:60px 0 80px;color:var(--ink2);font-size:15px}
 <div class="bar"><div class="wrap">
   <a class="back" href="../../">&larr; Portfolio</a>
   <nav class="steps" aria-label="Levels">
-    <a href="#l1"><i>1</i>The idea</a>
-    <a href="#l2"><i>2</i>The path</a>
-    <a href="#l3"><i>3</i>What I designed</a>
-    <a href="#l4"><i>4</i>See it live</a>
+    <a href="#l1"><i>1</i>Find</a>
+    <a href="#l2"><i>2</i>Rank</a>
+    <a href="#l3"><i>3</i>Portals</a>
+    <a href="#l4"><i>4</i>Paste</a>
+    <a href="#l5"><i>5</i>Fill</a>
+    <a href="#l6"><i>6</i>Ask</a>
+    <a href="#l7"><i>7</i>People</a>
+    <a href="#l8"><i>8</i>Design</a>
   </nav>
 </div></div>
 
@@ -91,54 +113,102 @@ footer{padding:60px 0 80px;color:var(--ink2);font-size:15px}
       <span class="pill">By Farzeen Hamza</span>
     </div>
     <h1>A job hunt, turned into <em>a path with levels</em></h1>
-    <p class="lead">MiracleHunt is a tool I designed for myself and use every day. It brings my job search into one calm place, and nothing is sent until I give my tick.</p>
+    <p class="lead">MiracleHunt is a product I designed and launched for myself. It searches for jobs, ranks them, prepares my applications and then waits. Nothing goes out until I review and submit.</p>
     <a class="cta" href="#l1">Start level 1 &darr;</a>
 
     <figure class="shot">
-      <img src="miraclehunt-today.jpg" alt="The MiracleHunt Today screen: a night sky with a path of stepping stones named Learn, Ship and Build, and a greeting that says three jobs are waiting for review." width="1600" height="759">
+      <img src="miraclehunt-today.jpg" alt="The MiracleHunt Today screen: a night sky with a path of stepping stones named Learn, Ship and Build, tabs along the top, and a greeting that says three jobs are waiting for review." width="1600" height="759">
+      <span class="mk" style="left:35.5%;top:11%">1</span>
+      <span class="mk" style="left:73.7%;top:11%">2</span>
+      <span class="mk" style="left:90.5%;top:11%">3</span>
     </figure>
-    <p class="cap">The Today screen. It shows my path and what needs my attention first.</p>
+    <ol class="legend">
+      <li><b>1</b><span><strong>Review and submit.</strong> Tailored applications wait here for my tick.</span></li>
+      <li><b>2</b><span><strong>Manual links.</strong> I paste a job link and the system checks and ranks it.</span></li>
+      <li><b>3</b><span><strong>People.</strong> I give a role, place and company and it finds who to contact.</span></li>
+    </ol>
+    <p class="cap">The Today screen is the home of the product. Every number on it is a job that needs me.</p>
   </div>
 </header>
+
+<section class="flow rv" aria-label="How a job travels through MiracleHunt">
+  <div class="wrap">
+    <svg viewBox="0 0 900 150" role="img" aria-label="Jobs travel from search, through filter and rank, to tailoring and form filling, and then stop at my tick.">
+      <line x1="20" y1="75" x2="880" y2="75" stroke="#23325a" stroke-width="4" stroke-dasharray="8 9"/>
+      <g><rect x="90" y="28" width="110" height="94" rx="18" fill="#12305a" stroke="#8fd3ff" stroke-width="2.5"/><rect x="260" y="28" width="110" height="94" rx="18" fill="#103b3b" stroke="#7ee8c0" stroke-width="2.5"/><rect x="430" y="28" width="110" height="94" rx="18" fill="#3b3320" stroke="#ffd98a" stroke-width="2.5"/><rect x="600" y="28" width="110" height="94" rx="18" fill="#2a2256" stroke="#b9a8ff" stroke-width="2.5"/></g>
+      <g class="pk" style="animation-delay:0s"><rect x="14" y="64" width="34" height="22" rx="7" fill="#7ee8c0"/></g>
+      <g class="pk" style="animation-delay:2.4s"><rect x="14" y="64" width="34" height="22" rx="7" fill="#8fd3ff"/></g>
+      <g class="pk" style="animation-delay:4.8s"><rect x="14" y="64" width="34" height="22" rx="7" fill="#ffd98a"/></g>
+      <g font-family="system-ui,sans-serif" font-weight="800" font-size="13" text-anchor="middle"><text x="145" y="80" fill="#8fd3ff">Search</text><text x="315" y="80" fill="#7ee8c0">Filter and rank</text><text x="485" y="80" fill="#ffd98a">Tailor and fill</text><text x="655" y="80" fill="#b9a8ff">My tick</text></g>
+      <text x="790" y="80" font-family="system-ui,sans-serif" font-weight="800" font-size="13" text-anchor="middle" fill="#9fb1d0">Sent only by me</text>
+    </svg>
+  </div>
+</section>
 
 <main class="wrap">
 
 <section class="lv rv" id="l1">
-  <span class="kick"><b>Level 1</b> The idea</span>
-  <h2>One place for the whole search</h2>
-  <p class="sub">A job search has many moving parts: new roles to spot, applications to tailor, replies to follow and people to talk to. I wanted all of it in one simple view, that feels like a game and not a chore.</p>
-  <div class="cards">
-    <div class="card"><h3>It checks for new jobs</h3><p>It looks for new roles on a regular schedule and tells me when it last checked.</p></div>
-    <div class="card"><h3>It prepares, I decide</h3><p>Applications are tailored and then wait for me. Each one needs my tick before anything goes out.</p></div>
-  </div>
+  <span class="kick"><b>Level 1</b> Find</span>
+  <h2>It searches all the platforms for me</h2>
+  <p class="sub">Instead of me opening site after site, the system looks across the platforms for jobs that match my interests and skills, in the 10 countries I chose.</p>
+  <details class="more"><summary>How it picks what to look for</summary><p>I set up three fields I like, in order of preference, at the back end. They guide what the system looks for and how it ranks what it finds.</p></details>
 </section>
 
 <section class="lv rv" id="l2">
-  <span class="kick"><b>Level 2</b> The path</span>
-  <h2>Discover, Build, Ship, Learn</h2>
-  <p class="sub">Four stepping stones, like levels in a game. I can always see where I am and what is next.</p>
-  <div class="path">
-    <div class="stone s1"><span class="n">1</span><h3>Discover</h3><p>Find roles that fit.</p></div>
-    <div class="stone s2"><span class="n">2</span><h3>Build</h3><p>Tailored applications, waiting for my tick.</p></div>
-    <div class="stone s3"><span class="n">3</span><h3>Ship</h3><p>Applications that have been sent.</p></div>
-    <div class="stone s4"><span class="n">4</span><h3>Learn</h3><p>Replies and interviews, so each one teaches me something.</p></div>
+  <span class="kick"><b>Level 2</b> Filter and rank</span>
+  <h2>Only jobs that are realistic for me</h2>
+  <p class="sub">The system drops the roles I could never get, so I do not waste time on them, and ranks the rest.</p>
+  <div class="cards">
+    <div class="card"><h3>Dropped</h3><p>Roles with no visa sponsorship, roles that need a particular nationality, roles that need a language I do not speak, and roles that ask for more experience than I have.</p></div>
+    <div class="card"><h3>Ranked</h3><p>What is left is ranked by my three favourite fields, so the best fit is at the top.</p></div>
   </div>
 </section>
 
 <section class="lv rv" id="l3">
-  <span class="kick"><b>Level 3</b> What I designed</span>
-  <h2>Every part of it was my decision</h2>
-  <p class="sub">I spent more than a week on the design. AI helped me with the coding.</p>
-  <div class="cards">
-    <div class="card"><h3>The workflow</h3><p>Every step, from spotting a job to learning from a reply, and where I must say yes.</p></div>
-    <div class="card"><h3>The screens and buttons</h3><p>What each screen shows, and where every button sits, so the next action is always clear.</p></div>
-    <div class="card"><h3>The look</h3><p>The colours, fonts and the night sky theme, chosen to feel calm and a little magical.</p></div>
-    <div class="card"><h3>The approval step</h3><p>A person stays in charge. Automation prepares the work and I make the final call.</p></div>
-  </div>
+  <span class="kick"><b>Level 3</b> Hard to reach portals</span>
+  <h2>When a portal cannot be searched, email helps</h2>
+  <p class="sub">Some job portals do not let a system in. For those, I save jobs and get an email notification. The system reads that email, goes straight to the company career site and checks if the job fits me.</p>
 </section>
 
 <section class="lv rv" id="l4">
-  <span class="kick"><b>Level 4</b> See it live</span>
+  <span class="kick"><b>Level 4</b> Paste a link</span>
+  <h2>Found a job myself? Paste it</h2>
+  <p class="sub">There is a Manual links column. When I see a job on my own and paste the link, the system checks it and ranks it, like all the others.</p>
+</section>
+
+<section class="lv rv" id="l5">
+  <span class="kick"><b>Level 5</b> Tailor and fill</span>
+  <h2>It prepares everything, then stops</h2>
+  <p class="sub">For every job that passes, the system writes a tailored CV and cover letter from my master profile and fills in the application form. It then leaves it for me to review and submit.</p>
+  <details class="more"><summary>Why I stay in charge</summary><p>I made the review step on purpose. Automation does the slow work, but the final decision and the send button are mine.</p></details>
+</section>
+
+<section class="lv rv" id="l6">
+  <span class="kick"><b>Level 6</b> Ask me</span>
+  <h2>If anyone is unsure, there is a place to ask</h2>
+  <p class="sub">While filling a form, the system may have a doubt, or I may have one. A notifications and questions tab lets it ask me and lets me ask it, so nothing is guessed.</p>
+</section>
+
+<section class="lv rv" id="l7">
+  <span class="kick"><b>Level 7</b> People</span>
+  <h2>Find who to talk to</h2>
+  <p class="sub">I type in a role, a place and a company. The system finds me the recruiter, or the people in that department, so I can reach out with a real name.</p>
+</section>
+
+<section class="lv rv" id="l8">
+  <span class="kick"><b>Level 8</b> What I designed</span>
+  <h2>The whole product was my design</h2>
+  <p class="sub">I designed the complete product and how it works. AI helped me with the coding.</p>
+  <div class="cards">
+    <div class="card"><h3>The system</h3><p>The full flow from search to my tick, the rules for what to drop, and how jobs are ranked.</p></div>
+    <div class="card"><h3>The steps and screens</h3><p>Every tab, column and button, and where the system must stop and ask me.</p></div>
+    <div class="card"><h3>The look</h3><p>The colours, fonts and the night sky path, so a long job hunt feels like a game with levels.</p></div>
+    <div class="card"><h3>The launch</h3><p>It runs for real and I use it every day to find and apply for jobs.</p></div>
+  </div>
+</section>
+
+<section class="lv rv" id="l9">
+  <span class="kick"><b>Level 9</b> See it live</span>
   <h2>Private on purpose</h2>
   <div class="note">
     <h3>Not public, but happy to show it</h3>
